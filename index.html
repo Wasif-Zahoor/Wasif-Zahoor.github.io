@@ -137,19 +137,6 @@ h2{font-size:clamp(34px,4.4vw,54px)}
 .stk b{color:var(--ink);font-weight:600}
 .lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .lk .b{min-height:44px;font-size:14px;padding:0 18px}
-button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-.r .pvb{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;margin-left:18px}
-.r .pvb:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
-.pvd{border:0;padding:0;background:transparent;width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink)}
-.pvd::backdrop{background:rgba(12,14,16,.45);backdrop-filter:blur(6px)}
-.pvd[open]{animation:pop .5s var(--ease) both}
-.pvd .call{min-height:0;max-height:calc(100dvh - 24px)}
-.pvd .log{justify-content:flex-start;overflow-y:auto;min-height:240px;max-height:min(50dvh,420px);padding-right:4px;scroll-behavior:smooth}
-.pvd .x2{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--soft)}
-.pvd .x2:hover{color:var(--ink);border-color:var(--line2)}
-.pvd .x2:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-.typ{align-self:flex-start;display:inline-flex;gap:4px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--bg);border:1px solid var(--line)}
-.typ i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:blink 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
 .priv{font-size:14px;color:var(--dim);margin-top:16px}
 .df{margin:4px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .df .dfh{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
@@ -184,6 +171,11 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .js .demo.rv.shown:hover,.demo:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(12,14,16,.35)}
 .scr{aspect-ratio:16/9;position:relative;overflow:hidden;display:grid;place-items:center;background:var(--panel)}
 .scr svg.art{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.scr .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .35s}
+.scr.has svg.art{visibility:hidden}.scr.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,14,16,.28))}
+.scr.has .play{z-index:1;box-shadow:0 8px 30px rgba(12,14,16,.35)}
+.scr .mov{opacity:0}.demo:hover .scr .mov,.demo:focus-visible .scr .mov{opacity:1}.demo:hover .scr.anim .play{opacity:0;transform:scale(.8)}
+.demo:hover .scr .th{transform:scale(1.04)}.demo:hover .scr.anim .th{transform:none}
 .demo:hover svg.art{transform:scale(1.05)}
 .play{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--ink);transition:transform .6s var(--ease),background .3s}
 .play svg path{fill:var(--inv)}
@@ -194,12 +186,6 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .dc p{color:var(--soft);margin:10px 0 0;font-size:15.5px}
 .dc em{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-style:normal;font-weight:600;font-size:14.5px}
 .dc em svg{transition:transform .5s var(--ease)}
-.sa{display:block}
-.dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
-.b.sm{min-height:42px;padding:0 18px;font-size:14.5px}
-.wl{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;text-decoration:none}
-.wl svg{transition:transform .5s var(--ease)}.wl:hover svg,.demo:hover .wl svg{transform:translate(3px,-3px)}
-.wl:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:4px}
 .demo:hover .dc em svg{transform:translate(3px,-3px)}
 
 .rows{margin-top:36px;border-top:1px solid var(--line)}
@@ -309,10 +295,10 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <section class="s alt" id="demos">
 <div class="in">
 <h2 class="split">See them working</h2>
-<p class="sub rv">Two recorded demos that open in a new tab, and a short sample of each you can play right here.</p>
+<p class="sub rv">Two recorded demos. Each opens in a new tab.</p>
 <div class="dg">
-<div class="demo rv">
-<a class="sa" href="https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="scr">
+<a class="demo rv" href="https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc" target="_blank" rel="noopener">
+<div class="scr" data-th="https://cdn.loom.com/sessions/thumbnails/8176c42f84b24fcea8292f5b100212fc-86a73c3092936581.gif" data-anim="1">
 <svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect x="26" y="24" width="140" height="132" rx="10" style="fill:var(--bg)"/>
 <rect x="38" y="38" width="64" height="7" rx="3" style="fill:var(--ink)" opacity=".75"/>
@@ -321,11 +307,11 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <g style="fill:var(--ink)" opacity=".6"><rect x="194" y="80" width="5" height="20" rx="2"/><rect x="205" y="68" width="5" height="44" rx="2"/><rect x="216" y="60" width="5" height="60" rx="2"/><rect x="227" y="72" width="5" height="36" rx="2"/><rect x="238" y="64" width="5" height="52" rx="2"/><rect x="249" y="76" width="5" height="28" rx="2"/><rect x="260" y="84" width="5" height="12" rx="2"/><rect x="271" y="72" width="5" height="36" rx="2"/><rect x="282" y="80" width="5" height="20" rx="2"/></g>
 </svg>
 <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-</div></a>
-<div class="dc"><h3>Outbound appointment reminder agent</h3><p>A call started from the dashboard rings the patient over a Twilio SIP trunk, and the agent confirms the appointment.</p><div class="dl"><button class="b p sm" type="button" data-pv="outbound">Hear a sample call</button><a class="wl" href="https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc" target="_blank" rel="noopener">Watch on Loom <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
 </div>
-<div class="demo rv" style="--d:1">
-<a class="sa" href="https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="scr">
+<div class="dc"><h3>Outbound appointment reminder agent</h3><p>A call started from the dashboard rings the patient over a Twilio SIP trunk, and the agent confirms the appointment.</p><em>Watch on Loom <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></em></div>
+</a>
+<a class="demo rv" style="--d:1" href="https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing" target="_blank" rel="noopener">
+<div class="scr" data-th="https://drive.google.com/thumbnail?id=1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas&amp;sz=w1280">
 <svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect x="80" y="18" width="160" height="146" rx="12" style="fill:var(--bg)"/>
 <rect x="80" y="18" width="160" height="24" rx="12" style="fill:var(--ink)" opacity=".85"/><circle cx="96" cy="30" r="4" fill="#e8251a"/>
@@ -335,9 +321,9 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <rect x="94" y="138" width="132" height="15" rx="7" fill="none" style="stroke:var(--line2)"/>
 </svg>
 <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-</div></a>
-<div class="dc"><h3>Chatbots and automation, 2024</h3><p>My internship reel: Python and Botpress chatbots with retrieval and booking flows, and follow-ups automated in Zapier and Make.com.</p><div class="dl"><button class="b p sm" type="button" data-pv="chat">See a sample chat</button><a class="wl" href="https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing" target="_blank" rel="noopener">Watch on Google Drive <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
 </div>
+<div class="dc"><h3>Chatbots and automation, 2024</h3><p>My internship reel: Python and Botpress chatbots with retrieval and booking flows, and follow-ups automated in Zapier and Make.com.</p><em>Watch on Google Drive <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></em></div>
+</a>
 </div>
 </div>
 </section>
@@ -373,14 +359,6 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 </div>
 </footer>
 
-<dialog class="pvd" id="pv" aria-labelledby="pvt">
-<div class="call">
-<div class="ch"><div><b id="pvt">Preview</b><span id="pvs"></span></div><button class="x2" id="pvx" type="button" aria-label="Close the preview"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-<div class="wave" id="pvw" aria-hidden="true"></div>
-<div class="log" id="pvl" aria-live="polite"></div>
-<div class="cf"><button class="snd" id="pvp" type="button"><span id="pvpt">Play again</span></button><span class="sn" id="pvn"></span></div>
-</div>
-</dialog>
 <script>
 {
 document.documentElement.classList.add('js');
@@ -415,7 +393,7 @@ f:[['How a call flows',[['phone','Caller speaks','In the browser, over LiveKit']
 q:'Clinics lose appointment slots to no-shows, and reminder calls take staff time.',
 b:['A dashboard where staff enter patient details and start a call. A FastAPI backend creates a LiveKit room and dials the patient over a Twilio SIP trunk.','An agent named Sofia confirms the appointment, handles cancellations and points patients to the clinic to reschedule.','Whisper, GPT-4o-mini and gpt-4o-mini-tts with Silero voice-activity detection, packaged with Docker Compose.'],
 s:'LiveKit, Twilio SIP, Whisper, GPT-4o-mini, FastAPI, React, Docker',
-o:[],n:'The demo video shows a call placed from the dashboard and ringing through.',pv:['outbound','Hear a sample call'],
+o:[],n:'The demo video shows a call placed from the dashboard and ringing through.',
 l:[['Watch the demo','https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc'],['Code on GitHub','https://github.com/Wasif-Zahoor/OutBound_Appointment_Agent-']],
 f:[['How a reminder call flows',[['screen','Staff start a call','From the React dashboard'],['sig','FastAPI and LiveKit','Create the call room and dial out'],['phone','Twilio SIP rings the patient','A real phone call'],['ai','Sofia talks','Whisper, GPT-4o-mini and gpt-4o-mini-tts'],['ok','Outcome','Confirmed, cancelled, or pointed to the clinic to reschedule']]]]},
 {id:'opshub',sh:'AI Operations Hub',k:'Agentic systems',t:'AI Operations Hub',r:'Personal project, in development',
@@ -428,7 +406,7 @@ f:[['How it works',[['find','Job feeds','Remotive and Himalayas'],['team','CrewA
 const M=[
 ['EDNBS: emotion-driven game characters','MS Computer Science thesis, SZABIST. In progress','Non-player characters that feel, remember and change how they act: OCC emotion appraisal, weighted episodic memory and behavior-tree decisions, informed by the GAMEEMO EEG dataset (28 subjects), in a playable browser prototype called Shelter Trust.'],
 ['DASS-42 short-form screening','Machine learning project with scikit-learn','Cut the 42-question DASS questionnaire to a 12-question short form, reaching 87.6%, 87.5% and 78.0% accuracy on 39,775 responses.'],
-['Chatbots and automation internship','Octaloop Technologies. AI Developer Intern. Jul to Aug 2024','Python and Botpress chatbots with web-scraped retrieval and booking flows, plus follow-ups automated in Zapier and Make.com.',['Watch the 2024 reel','https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing'],['chat','See a sample chat']],
+['Chatbots and automation internship','Octaloop Technologies. AI Developer Intern. Jul to Aug 2024','Python and Botpress chatbots with web-scraped retrieval and booking flows, plus follow-ups automated in Zapier and Make.com.',['Watch the 2024 reel','https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing']],
 ['Smart City automation','Arduino hardware. 2nd place, COMHEC competition','Automatic traffic lights, solar street lights, gas-leak detection, motion-based theft alerts, temperature control and automatic barriers in one system.'],
 ['Teaching the AI lab','Visiting Faculty, SZABIST. Jan 2025 to now','13 Python labs on search, minimax, genetic algorithms, K-means, regression, decision trees and neural networks, plus the Computer Networks lab and final-year project mentoring.']
 ];
@@ -444,10 +422,10 @@ $('stage').innerHTML=P.map((p,i)=>`<article class="pane${i?'':' on'}" role="tabp
 <p class="prob">${e(p.q)}</p>
 <div class="pg"><div><ul>${p.b.map((x,k)=>`<li style="--i:${k}">${e(x)}</li>`).join('')}</ul><p class="stk"><b>Stack:</b> ${e(p.s)}</p></div>
 <div>${p.o.length||p.n?`<div class="res" style="--i:${p.b.length}">${p.o.map(o=>`<strong class="num">${e(o[0])}</strong><span>${e(o[1])}</span>`).join('')}${p.n?`<p>${e(p.n)}</p>`:''}${p.d?`<div class="df"><p class="dfh">How I count these</p><dl>${p.d.map(x=>`<dt>${e(x[0])}</dt><dd>${e(x[1])}</dd>`).join('')}</dl></div>`:''}</div>`:''}
-${p.l.length?`<div class="lk" style="--i:${p.b.length+1}">${p.pv?`<button class="b p" type="button" data-pv="${p.pv[0]}">${e(p.pv[1])}</button>`:''}${p.l.map(l=>`<a class="b" href="${e(l[1])}" target="_blank" rel="noopener">${e(l[0])}</a>`).join('')}</div>`:'<p class="priv">Employer or in-progress code, not public.</p>'}</div></div>
+${p.l.length?`<div class="lk" style="--i:${p.b.length+1}">${p.l.map(l=>`<a class="b" href="${e(l[1])}" target="_blank" rel="noopener">${e(l[0])}</a>`).join('')}</div>`:'<p class="priv">Employer or in-progress code, not public.</p>'}</div></div>
 ${p.f?`<div class="flow">${p.f.map(r=>`<div><p class="fh">${e(r[0])}</p><ol class="fl" style="--n:${r[1].length}">${r[1].map((x,k)=>`<li style="--i:${p.b.length+2+k}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[x[0]]}</svg></span><div><b>${e(x[1])}</b><small>${e(x[2])}</small></div></li>`).join('')}</ol>${r[2]?`<p class="fn">${e(r[2])}</p>`:''}</div>`).join('')}</div>`:''}
 </article>`).join('');
-$('rows').innerHTML=M.map(m=>`<div class="r rv"><div><h3>${e(m[0])}</h3><p class="role">${e(m[1])}</p></div><div><p>${e(m[2])}</p>${m[3]?`<p style="margin-top:10px"><a href="${e(m[3][1])}" target="_blank" rel="noopener">${e(m[3][0])}</a>${m[4]?`<button class="pvb" type="button" data-pv="${m[4][0]}">${e(m[4][1])}</button>`:''}</p>`:''}</div></div>`).join('');
+$('rows').innerHTML=M.map(m=>`<div class="r rv"><div><h3>${e(m[0])}</h3><p class="role">${e(m[1])}</p></div><div><p>${e(m[2])}</p>${m[3]?`<p style="margin-top:10px"><a href="${e(m[3][1])}" target="_blank" rel="noopener">${e(m[3][0])}</a></p>`:''}</div></div>`).join('');
 $('sk').innerHTML=S.map((s,i)=>`<div class="rv" style="--d:${i}"><h3>${e(s[0])}</h3><p>${e(s[1])}</p></div>`).join('');
 $('ed').innerHTML=E.map(x=>`<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join('');
 
@@ -578,54 +556,13 @@ callIO.observe(document.querySelector('.call'));
 setInterval(()=>{if(!(on||talk)||!started)return;sec++;TM.textContent='On call 0:'+String(sec%60).padStart(2,'0')},1000);
 setInterval(()=>{if(!(on||talk))return;const t=Date.now();bars.forEach((b,k)=>{const v=who?Math.abs(Math.sin(t/180+k*.6))*(.35+Math.random()*.65):.06+Math.random()*.05;b.style.height=Math.max(8,v*100)+'%'});W.classList.toggle('c',who==='u')},reduce?400:140);
 }
-// previews: a sample outbound reminder call (recorded neural voices) and a sample website chat. Fictional clinic and people.
-(()=>{const D=$('pv');if(!D)return;
-const PV={outbound:{t:'Outbound reminder agent',s:'Calling the patient',a:'Sofia',u:'Patient',n:'Sample call, neural voices. Fictional clinic and patient.',x:[
-['t','Dashboard','call started'],['t','Twilio SIP','ringing'],['t','Patient','answered'],
-['a','Hello, may I please speak with Daniel Brooks? This is Sofia calling from Greenfield Medical Clinic about your appointment with Dr. Patel on Thursday at 10:30 AM.','ob0'],
-['u','Yes, this is Daniel. Thursday doesn\'t work for me anymore. Can I move it?','ob1'],
-['a','Of course, I completely understand. To reschedule, please call us directly at (555) 123-4567, and our team will find a time that works for you.','ob2'],
-['u','Okay, I\'ll call them this afternoon. Thanks.','ob3'],
-['a','Thank you for your time, Daniel. Have a wonderful day!','ob4'],
-['t','Outcome','pointed to the clinic to reschedule']]},
-chat:{t:'Website chatbot',s:'Northpoint Physio',a:'Chatbot',u:'Visitor',n:'Sample chat. Fictional clinic and visitor.',x:[
-['a','Hi! I can answer questions about Northpoint Physio or book you in. What can I help with?'],
-['u','Do you treat lower back pain?'],
-['t','Website content','3 pages matched'],
-['a','Yes. Northpoint Physio treats lower back pain, starting with an assessment and then a plan of exercises and hands-on therapy. Would you like to book an assessment?'],
-['u','Yes, is anything free on Saturday?'],
-['t','Booking flow','2 slots open'],
-['a','Saturday has 9:00 AM or 11:30 AM. Which suits you?'],
-['u','11:30 please.'],
-['a','Great. What name and email should I put the booking under?'],
-['u','Sara Khan, sara@example.com'],
-['t','Booking','saved'],
-['a','You\'re booked for Saturday at 11:30 AM, Sara. A confirmation email is on its way.'],
-['t','Zapier follow-up','email sent']]}};
-const PL=$('pvl'),PW=$('pvw'),PB=$('pvp'),PBT=$('pvpt');let g=0,cur=null,k=0,tm=0;const A=new Audio();A.preload='auto';
-PW.innerHTML='<i></i>'.repeat(28);const bars=[...PW.children];let wv=0,spk='';
-const anim=()=>{bars.forEach(b=>{b.style.height=(spk&&!reduce?12+Math.random()*80:12)+'%'});PW.classList.toggle('c',spk==='u');wv=requestAnimationFrame(()=>setTimeout(anim,120))};
-const stop=()=>{g++;clearTimeout(tm);A.onended=A.onerror=null;A.pause();spk='';PBT.textContent='Play again'};
-const add=x=>{PL.querySelector('.typ')?.remove();const d=document.createElement('div');
-if(x[0]==='t'){d.className='t';d.innerHTML=`${e(x[1])} <s>${e(x[2])}</s>`}else{d.className='m '+x[0];d.innerHTML=`<small>${e(x[0]==='a'?cur.a:cur.u)}</small>${e(x[1])}`}
-PL.appendChild(d);PL.scrollTop=PL.scrollHeight};
-const typing=()=>{const d=document.createElement('div');d.className='typ';d.innerHTML='<i></i><i></i><i></i>';PL.appendChild(d);PL.scrollTop=PL.scrollHeight};
-const step=G=>{if(G!==g)return;if(k>=cur.x.length){spk='';PBT.textContent='Play again';$('pvs').textContent=cur===PV.outbound?'Call ended':'Chat ended';return}
-const x=cur.x[k++],next=ms=>{tm=setTimeout(()=>step(G),ms)};
-if(x[0]==='t'){add(x);next(500);return}
-if(x[2]){add(x);spk=x[0];let done=false;const fin=()=>{if(done||G!==g)return;done=true;spk='';next(350)};
-A.src='a/'+x[2]+'.mp3';A.onended=fin;A.onerror=()=>{spk='';setTimeout(fin,Math.min(4000,900+x[1].length*28))};
-A.play().catch(()=>{A.onerror&&A.onerror()});setTimeout(fin,16000);return}
-if(x[0]==='a'){typing();tm=setTimeout(()=>{if(G!==g)return;add(x);next(900)},reduce?200:Math.min(1600,500+x[1].length*9));return}
-add(x);next(Math.min(1800,700+x[1].length*20))};
-const play=()=>{stop();PL.innerHTML='';k=0;$('pvs').textContent=cur.s;PBT.textContent='Stop';step(g)};
-PB.addEventListener('click',()=>{if(PBT.textContent==='Stop')stop();else play()});
-const open=id=>{cur=PV[id];if(!cur)return;if(SB.getAttribute('aria-pressed')==='true')SB.click();$('pvt').textContent=cur.t;$('pvn').textContent=cur.n;PW.hidden=id!=='outbound';
-if(D.showModal)D.showModal();else D.setAttribute('open','');if(!wv)anim();play()};
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pv]');if(b)open(b.dataset.pv)});
-const close=()=>{stop();cancelAnimationFrame(wv);wv=0;D.close?D.close():D.removeAttribute('open')};
-$('pvx').addEventListener('click',close);D.addEventListener('close',()=>{stop();cancelAnimationFrame(wv);wv=0});
-D.addEventListener('click',ev=>{if(ev.target===D)close()});})();
+// demo cards: the real video thumbnail; the Loom one plays its moving preview on hover. The drawn art stays if a thumbnail can't load.
+document.querySelectorAll('.scr[data-th]').forEach(sc=>{const im=new Image();im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
+im.onload=()=>{const pl=sc.querySelector('.play');sc.classList.add('has');
+if(sc.dataset.anim){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;let ok=true;try{c.getContext('2d').drawImage(im,0,0)}catch(_){ok=false}
+if(ok&&!reduce){c.className='th';im.className='th mov';sc.classList.add('anim');sc.insertBefore(c,pl);sc.insertBefore(im,pl);return}}
+im.className='th';sc.insertBefore(im,pl)};
+im.src=sc.dataset.th});
 </script>
 </body>
 </html>
