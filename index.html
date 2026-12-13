@@ -194,6 +194,12 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .dc p{color:var(--soft);margin:10px 0 0;font-size:15.5px}
 .dc em{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-style:normal;font-weight:600;font-size:14.5px}
 .dc em svg{transition:transform .5s var(--ease)}
+.sa{display:block}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
+.b.sm{min-height:42px;padding:0 18px;font-size:14.5px}
+.wl{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;text-decoration:none}
+.wl svg{transition:transform .5s var(--ease)}.wl:hover svg,.demo:hover .wl svg{transform:translate(3px,-3px)}
+.wl:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:4px}
 .demo:hover .dc em svg{transform:translate(3px,-3px)}
 
 .rows{margin-top:36px;border-top:1px solid var(--line)}
@@ -282,7 +288,7 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <div class="nums">
 <div class="in ng" id="ng">
 <div class="rv"><strong class="num cnt">12+</strong><span>live voice agents I built and deployed for US clinics</span></div>
-<div class="rv" style="--d:1"><strong class="num cnt">100–130</strong><span>patient calls a day handled by each agent</span></div>
+<div class="rv" style="--d:1"><strong class="num cnt">100 – 130</strong><span>patient calls a day handled by each agent</span></div>
 <div class="rv" style="--d:2"><strong class="num cnt">~87%</strong><span>of those calls completed with no staff involved</span></div>
 <div class="rv" style="--d:3"><strong class="num cnt">938</strong><span>chatbot conversations, July to October 2026</span></div>
 <div class="rv" style="--d:4"><strong class="num cnt">84%</strong><span>success rate of my intake voice agent on real calls</span></div>
@@ -303,10 +309,10 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <section class="s alt" id="demos">
 <div class="in">
 <h2 class="split">See them working</h2>
-<p class="sub rv">Two recorded demos. Each opens in a new tab.</p>
+<p class="sub rv">Two recorded demos that open in a new tab, and a short sample of each you can play right here.</p>
 <div class="dg">
-<a class="demo rv" href="https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc" target="_blank" rel="noopener">
-<div class="scr">
+<div class="demo rv">
+<a class="sa" href="https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="scr">
 <svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect x="26" y="24" width="140" height="132" rx="10" style="fill:var(--bg)"/>
 <rect x="38" y="38" width="64" height="7" rx="3" style="fill:var(--ink)" opacity=".75"/>
@@ -315,11 +321,11 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <g style="fill:var(--ink)" opacity=".6"><rect x="194" y="80" width="5" height="20" rx="2"/><rect x="205" y="68" width="5" height="44" rx="2"/><rect x="216" y="60" width="5" height="60" rx="2"/><rect x="227" y="72" width="5" height="36" rx="2"/><rect x="238" y="64" width="5" height="52" rx="2"/><rect x="249" y="76" width="5" height="28" rx="2"/><rect x="260" y="84" width="5" height="12" rx="2"/><rect x="271" y="72" width="5" height="36" rx="2"/><rect x="282" y="80" width="5" height="20" rx="2"/></g>
 </svg>
 <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+</div></a>
+<div class="dc"><h3>Outbound appointment reminder agent</h3><p>A call started from the dashboard rings the patient over a Twilio SIP trunk, and the agent confirms the appointment.</p><div class="dl"><button class="b p sm" type="button" data-pv="outbound">Hear a sample call</button><a class="wl" href="https://www.loom.com/share/8176c42f84b24fcea8292f5b100212fc" target="_blank" rel="noopener">Watch on Loom <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
 </div>
-<div class="dc"><h3>Outbound appointment reminder agent</h3><p>A call started from the dashboard rings the patient over a Twilio SIP trunk, and the agent confirms the appointment.</p><em>Watch on Loom <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></em></div>
-</a>
-<a class="demo rv" style="--d:1" href="https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing" target="_blank" rel="noopener">
-<div class="scr">
+<div class="demo rv" style="--d:1">
+<a class="sa" href="https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="scr">
 <svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect x="80" y="18" width="160" height="146" rx="12" style="fill:var(--bg)"/>
 <rect x="80" y="18" width="160" height="24" rx="12" style="fill:var(--ink)" opacity=".85"/><circle cx="96" cy="30" r="4" fill="#e8251a"/>
@@ -329,9 +335,9 @@ button.b{font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 <rect x="94" y="138" width="132" height="15" rx="7" fill="none" style="stroke:var(--line2)"/>
 </svg>
 <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+</div></a>
+<div class="dc"><h3>Chatbots and automation, 2024</h3><p>My internship reel: Python and Botpress chatbots with retrieval and booking flows, and follow-ups automated in Zapier and Make.com.</p><div class="dl"><button class="b p sm" type="button" data-pv="chat">See a sample chat</button><a class="wl" href="https://drive.google.com/file/d/1uSuz1HJOv7YHzSqC1aqTtbFvk-JCRvas/view?usp=sharing" target="_blank" rel="noopener">Watch on Google Drive <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
 </div>
-<div class="dc"><h3>Chatbots and automation, 2024</h3><p>My internship reel: Python and Botpress chatbots with retrieval and booking flows, and follow-ups automated in Zapier and Make.com.</p><em>Watch on Google Drive <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></em></div>
-</a>
 </div>
 </div>
 </section>
@@ -387,7 +393,7 @@ const P=[
 q:'US clinics spend staff time on routine phone calls: booking, rescheduling, insurance checks and patient lookups.',
 b:['Real-time voice pipelines (Whisper, GPT-4o-mini, ElevenLabs or OpenAI TTS) on LiveKit and Twilio SIP, including work on the stratusAI Desk Agent.','Agents that verify the patient, check insurance eligibility and book or reschedule through 18+ healthcare API integrations.','Moved the tool layer from n8n to custom Python MCP servers with JSON schemas, Pydantic validation and fallbacks, after n8n downtime became a reliability problem.','A React and FastAPI dashboard for call logs, recordings, transcripts and errors, shipped through Azure CI/CD with UAT.','Onboarded and mentored new engineers and final-year students on the team.'],
 s:'LiveKit, Twilio SIP, Whisper, GPT-4o-mini, ElevenLabs, MCP, FastAPI, MySQL, React, Azure CI/CD',
-o:[['12+','live agents deployed'],['100–130','calls a day per agent'],['~87%','calls completed without staff']],l:[],
+o:[['12+','live agents deployed'],['100 – 130','calls a day per agent'],['~87%','calls completed without staff']],l:[],
 d:[['Calls a day','Patient calls each agent handled on a normal working day.'],['Completed without staff','Calls, across all my deployed agents, that finished without being handed to clinic staff.']],
 f:[['How a call flows',[['phone','Patient calls','The clinic\'s own phone number'],['sig','Twilio SIP and LiveKit','Carry the live audio both ways'],['mic','Whisper','Turns the caller\'s speech into text'],['ai','GPT-4o-mini with MCP tools','Verifies the patient, checks insurance, books or reschedules through 18+ healthcare APIs'],['spk','ElevenLabs or OpenAI voice','Speaks the reply back to the caller']],'Every call is logged to a React and FastAPI dashboard with its recording, transcript and errors.']]},
 {id:'placidway',sh:'Intake and chat agents',k:'Conversational AI and automation',t:'Patient intake voice agent and Gemini chat agents',r:'PlacidWay. AI Automation Engineer. Apr 2026 to Oct 2026',
