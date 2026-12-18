@@ -589,7 +589,7 @@ im.src=sc.dataset.th});
  * SOFTWARE.
  */
 (() => {
-if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+const touchOnly = !matchMedia('(hover: hover) and (pointer: fine)').matches;
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const canvas = document.createElement('canvas');
 canvas.className = 'smoke';
@@ -1137,6 +1137,7 @@ const C = {
   PRESSURE: 0.8, PRESSURE_ITERATIONS: 20, CURL: 14, SPLAT_RADIUS: 0.07, SPLAT_FORCE: 2600,
   AMOUNT: 0.07, IDLE_MS: 4000
 };
+if (touchOnly) C.DYE_RESOLUTION = 512; // lighter on phones
 const config = C;
 const look = { tint: [0, 0, 0], maxA: 0.3 };
 function readTheme () {
@@ -1311,16 +1312,19 @@ function aspectDelta (dx, dy) {
   if (ar < 1) dx *= ar; else dy /= ar;
   return [dx, dy];
 }
-addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse') return;
-  const [x, y] = toTex(e.clientX, e.clientY);
+function move (cx, cy) {
+  const [x, y] = toTex(cx, cy);
   if (ptr.has) {
     const [dx, dy] = aspectDelta(x - ptr.x, y - ptr.y);
     ptr.dx += dx; ptr.dy += dy;
   }
   ptr.x = x; ptr.y = y; ptr.has = true;
   wake();
-}, { passive: true });
+}
+// mouse and pen; touch is read from touch events, which keep coming while the page scrolls
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); }, { passive: true });
+addEventListener('touchstart', e => { const t = e.touches[0]; if (!t) return; const [x, y] = toTex(t.clientX, t.clientY); ptr.x = x; ptr.y = y; ptr.has = true; }, { passive: true });
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
 let lastScroll = scrollY;
 addEventListener('scroll', () => {
   const d = scrollY - lastScroll; lastScroll = scrollY;
